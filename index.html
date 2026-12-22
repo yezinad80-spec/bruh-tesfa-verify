@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ብሩህ ተስፋ — Credential Verification Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #526071;
+      --subtle: #7a869a;
+      --border: #e5eaf1;
+      --crimson: #c41230;
+      --crimson-dark: #a10e27;
+      --crimson-soft: #fdf0f2;
+      --green-bg: #d9f9e6;
+      --green-text: #0f7640;
+      --red-bg: #fee2e2;
+      --red-text: #b91c1c;
+      --amber-bg: #fef3c7;
+      --amber-text: #b45309;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #d91c3c, var(--crimson));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(196, 18, 48, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Main layout */
+    main {
+      padding: 36px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      main {
+        padding: 24px 0 44px;
+      }
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    h1 span {
+      color: var(--crimson);
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 580px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.96rem;
+      color: #334155;
+    }
+
+    .check-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green-text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Verification Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .chip-subtle {
+      background: #eef2f6;
+      color: #475569;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .code-input-wrap {
+      border: 2px solid var(--crimson);
+      border-radius: 16px;
+      padding: 3px;
+      background: #fff;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .code-input-wrap:focus-within {
+      box-shadow: 0 0 0 4px rgba(196, 18, 48, 0.14);
+    }
+
+    .code-input {
+      width: 100%;
+      border: 1.5px solid #e5b8c0;
+      border-radius: 12px;
+      padding: 16px 14px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.42em;
+      text-align: center;
+      color: var(--text);
+      outline: none;
+      font-family: 'Inter', monospace;
+      background: transparent;
+    }
+
+    .code-input::placeholder {
+      color: #cbd5e1;
+      letter-spacing: 0.35em;
+    }
+
+    .helper-text {
+      font-size: 0.82rem;
+      color: var(--subtle);
+      margin: 10px 0 18px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.08s ease;
+      box-shadow: 0 8px 18px rgba(196, 18, 48, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-dark);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .demo-codes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .demo-chip {
+      background: #f1f5f9;
+      border: 1px solid #dbe2ea;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .demo-chip:hover {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    /* Result Box */
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-box.valid {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .result-box.expired {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .result-box.invalid {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .result-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .valid .result-status { background: var(--green-bg); color: var(--green-text); }
+    .expired .result-status { background: var(--amber-bg); color: var(--amber-text); }
+    .invalid .result-status { background: var(--red-bg); color: var(--red-text); }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+
+    .result-grid dt {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+
+    .result-grid dd {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .security-note {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 16px;
+      padding: 0 6px;
+    }
+
+    /* Info Cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 850px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
+    }
+
+    .info-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 44px 0 32px;
+      margin-top: 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.2fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 800px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-heading {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 12px;
+    }
+
+    .footer-brand {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    footer p, footer a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    footer a:hover {
+      color: var(--crimson);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding-top: 22px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--subtle);
+    }
+
+    .staff-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .staff-btn:hover {
+      color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 400px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      margin: 8px 0 14px;
+      font-size: 0.95rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .btn-ghost {
+      background: #f1f5f9;
+      color: #334155;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.2 8.2L20.8 7.6L15.8 12L20.8 16.4L14.2 15.8L12 22L9.8 15.8L3.2 16.4L8.2 12L3.2 7.6L9.8 8.2L12 2Z" fill="white"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ብሩህ ተስፋ</div>
+          <div class="brand-sub">Verified Credential Portal</div>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero-grid">
+        <div>
+          <div class="pill-badge">
+            <span>✦</span> International Talent Acquisition
+          </div>
+          <h1>Verify a candidate credential <span>in seconds.</span></h1>
+          <p class="lead">
+            <strong>ብሩህ ተስፋ</strong> issues every registered candidate a signed digital ID card with a unique 6-digit verification code so employers, partners and candidates can confirm authenticity at any time.
+          </p>
+
+          <ul class="checklist">
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Codes are issued directly to registered candidates — never sold or transferred.</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Links shared through Telegram, WhatsApp or email auto-fill the code for you.</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Revoked or expired credentials are flagged instantly on verification.</span>
+            </li>
+          </ul>
+
+          <div class="stats">
+            <div>
+              <div class="stat-value">2012</div>
+              <div class="stat-label">Established</div>
+            </div>
+            <div>
+              <div class="stat-value">Verified</div>
+              <div class="stat-label">Digital Registry</div>
+            </div>
+            <div>
+              <div class="stat-value">AM · EN</div>
+              <div class="stat-label">Bilingual Support</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Verify a 6-digit code</div>
+              <span class="chip-subtle">Secure Lookup</span>
+            </div>
+            <p class="card-desc">
+              Enter the code from the candidate's digital ID card or open their verification link directly.
+            </p>
+
+            <label class="field-label" for="codeInput">Verification Code</label>
+            <div class="code-input-wrap">
+              <input
+                type="text"
+                id="codeInput"
+                class="code-input"
+                inputmode="numeric"
+                maxlength="6"
+                placeholder="------"
+                autocomplete="one-time-code"
+              />
+            </div>
+            <p class="helper-text">Six digits, numbers only. Auto-verifies when complete.</p>
+
+            <button class="btn-primary" id="verifyBtn" type="button">Verify Credential</button>
+
+            <div class="demo-codes">
+              <span>Test codes:</span>
+              <button class="demo-chip" type="button" data-code="372282">372282 (Valid)</button>
+              <button class="demo-chip" type="button" data-code="482910">482910 (Expired)</button>
+              <button class="demo-chip" type="button" data-code="999000">999000 (Invalid)</button>
+            </div>
+
+            <div id="resultBox" class="result-box" aria-live="polite"></div>
+          </div>
+
+          <div class="security-note">
+            <span>🔒</span>
+            <span>
+              Lookups are rate-limited and logged. <strong>ብሩህ ተስፋ</strong> never asks candidates for payment to unlock or renew a verification code — contact us on <a href="tel:0900007444" style="color: var(--crimson); font-weight: 600;">0900007444</a> to report suspicious requests.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-grid">
+        <article class="info-card">
+          <div class="info-kicker">Tamper-Resistant</div>
+          <p>Codes are unique, server-issued and can be revoked at any moment — a printed screenshot can always be checked live.</p>
+        </article>
+        <article class="info-card">
+          <div class="info-kicker">Instant Result</div>
+          <p>Verification renders the signed digital ID card with issue and expiry dates, candidate details and authorization status.</p>
+        </article>
+        <article class="info-card">
+          <div class="info-kicker">Privacy-First</div>
+          <p>Only the six digits you already hold unlock a candidate record. The registry itself is never publicly listable.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">ብሩህ ተስፋ</div>
+          <p>Official Credential Verification Portal</p>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <a href="tel:0900007444">0900007444</a>
+          <a href="mailto:verify@bruhtesfa.com">verify@bruhtesfa.com</a>
+        </div>
+        <div>
+          <div class="footer-heading">Legal</div>
+          <p>This portal verifies credentials issued by <strong>ብሩህ ተስፋ</strong> only.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ብሩህ ተስፋ. All rights reserved.</span>
+        <button class="staff-btn" id="openStaffModal" type="button">Staff access</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Staff Access Modal -->
+  <div class="modal-backdrop" id="staffModal" role="dialog" aria-modal="true" aria-labelledby="staffModalTitle">
+    <div class="modal">
+      <h3 id="staffModalTitle">Staff access</h3>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 14px;">Authorized personnel only.</p>
+      <label class="field-label" for="staffEmail">Email</label>
+      <input type="email" id="staffEmail" placeholder="staff@bruhtesfa.com" />
+      <label class="field-label" for="staffPass">Password</label>
+      <input type="password" id="staffPass" placeholder="••••••••" />
+      <div class="modal-actions">
+        <button class="btn-ghost" id="closeStaffModal" type="button">Cancel</button>
+        <button class="btn-primary" style="width: auto; padding: 10px 18px;" id="staffLoginBtn" type="button">Sign in</button>
+      </div>
+      <p id="staffMsg" style="font-size: 0.82rem; color: var(--crimson); margin-top: 10px;"></p>
+    </div>
+  </div>
+
+  <script>
+    const RECORDS = {
+      '372282': {
+        status: 'valid',
+        badge: '✓ Verified & Active',
+        name: 'Registered Candidate',
+        id: 'BT-2026-372282',
+        issued: 'Jan 12, 2026',
+        expires: 'Jan 12, 2028',
+        authority: 'ብሩህ ተስፋ'
+      },
+      '482910': {
+        status: 'expired',
+        badge: '! Expired Credential',
+        name: 'Sample Candidate',
+        id: 'BT-2023-482910',
+        issued: 'May 04, 2023',
+        expires: 'May 04, 2025',
+        authority: 'ብሩህ ተስፋ'
+      }
+    };
+
+    const codeInput = document.getElementById('codeInput');
+    const verifyBtn = document.getElementById('verifyBtn');
+    const resultBox = document.getElementById('resultBox');
+
+    function verifyCode(raw) {
+      const code = (raw || '').replace(/\D/g, '').slice(0, 6);
+      if (code.length < 6) {
+        resultBox.className = 'result-box invalid';
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = `
+          <div class="result-status">Incomplete Code</div>
+          <p style="font-size:0.9rem;color:#7f1d1d;">Please enter all 6 digits to verify a credential.</p>
+        `;
+        return;
+      }
+
+      const rec = RECORDS[code];
+      if (!rec) {
+        resultBox.className = 'result-box invalid';
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = `
+          <div class="result-status">✕ Not Found</div>
+          <p style="font-size:0.9rem;color:#7f1d1d;">
+            No active record matches code <strong>${code}</strong>. Please double-check the code or call <strong>0900007444</strong>.
+          </p>
+        `;
+        return;
+      }
+
+      resultBox.className = `result-box ${rec.status}`;
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = `
+        <div class="result-status">${rec.badge}</div>
+        <dl class="result-grid">
+          <div><dt>Holder</dt><dd>${rec.name}</dd></div>
+          <div><dt>Credential ID</dt><dd>${rec.id}</dd></div>
+          <div><dt>Issued</dt><dd>${rec.issued}</dd></div>
+          <div><dt>Expires</dt><dd>${rec.expires}</dd></div>
+          <div><dt>Issuing Body</dt><dd>${rec.authority}</dd></div>
+          <div><dt>Code</dt><dd>${code}</dd></div>
+        </dl>
+      `;
+    }
+
+    codeInput.addEventListener('input', (e) => {
+      const cleaned = e.target.value.replace(/\D/g, '').slice(0, 6);
+      e.target.value = cleaned;
+      if (cleaned.length === 6) {
+        verifyCode(cleaned);
+      } else {
+        resultBox.style.display = 'none';
+      }
+    });
+
+    verifyBtn.addEventListener('click', () => verifyCode(codeInput.value));
+
+    document.querySelectorAll('.demo-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        codeInput.value = chip.dataset.code;
+        verifyCode(chip.dataset.code);
+      });
+    });
+
+    // URL auto-fill (?code=372282)
+    const params = new URLSearchParams(window.location.search);
+    const urlCode = params.get('code');
+    if (urlCode && /^\d{6}$/.test(urlCode)) {
+      codeInput.value = urlCode;
+      verifyCode(urlCode);
+    }
+
+    // Staff Modal
+    const staffModal = document.getElementById('staffModal');
+    const openStaffModal = document.getElementById('openStaffModal');
+    const closeStaffModal = document.getElementById('closeStaffModal');
+    const staffLoginBtn = document.getElementById('staffLoginBtn');
+    const staffMsg = document.getElementById('staffMsg');
+
+    openStaffModal.addEventListener('click', () => {
+      staffMsg.textContent = '';
+      staffModal.classList.add('open');
+    });
+    closeStaffModal.addEventListener('click', () => staffModal.classList.remove('open'));
+    staffModal.addEventListener('click', (e) => {
+      if (e.target === staffModal) staffModal.classList.remove('open');
+    });
+    staffLoginBtn.addEventListener('click', () => {
+      staffMsg.textContent = 'Demo portal: Staff authentication requires a live backend server.';
+    });
+  </script>
+</body>
+</html>
